@@ -25,9 +25,18 @@ import { DemoBrandMark, useDemoBrand } from '../demoBranding'
 import { getBrandHref, getWhatsAppUrl, isModernDemoBrand } from '../demoBrands'
 import type { Property, PropertyType } from '../lib/properties'
 
-const DEFAULT_WHATSAPP_URL = 'https://wa.me/212723037305'
+const DEFAULT_WHATSAPP_URL =
+  'https://wa.me/213550123456?text=Bonjour%2C%20je%20souhaite%20des%20informations%20aupr%C3%A8s%20de%20Maison%20Atlas%20Immobilier.'
 
-const FILTERS: { label: string; value: 'Tous' | PropertyType }[] = [
+const ALGERIA_FILTERS: { label: string; value: 'Tous' | PropertyType }[] = [
+  { label: 'Tous les biens', value: 'Tous' },
+  { label: 'Villas', value: 'Villa' },
+  { label: 'Appartements', value: 'Appartement' },
+  { label: 'Penthouses', value: 'Penthouse' },
+  { label: 'Demeures', value: 'Demeure' },
+]
+
+const MOROCCO_FILTERS: { label: string; value: 'Tous' | PropertyType }[] = [
   { label: 'Tous les biens', value: 'Tous' },
   { label: 'Villas', value: 'Villa' },
   { label: 'Appartements', value: 'Appartement' },
@@ -112,15 +121,18 @@ export default function BiensClient({
   const immoBuiltBrand = isModernDemoBrand(demoBrand) ? demoBrand : null
   const agencyName = demoBrand?.agencyName ?? 'Maison Atlas Immobilier'
   const city = immoBuiltBrand?.city
-  const displayPhone = immoBuiltBrand?.displayPhone ?? '+212 723-037305'
-  const phoneNumber = immoBuiltBrand?.whatsappNumber ?? '212723037305'
+  const displayPhone = immoBuiltBrand?.displayPhone ?? '+213 550 12 34 56'
+  const phoneNumber = immoBuiltBrand?.whatsappNumber ?? '213550123456'
   const phoneHref = `tel:+${phoneNumber}`
   const whatsappUrl = immoBuiltBrand ? getWhatsAppUrl(immoBuiltBrand) : DEFAULT_WHATSAPP_URL
-  const homeHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/') : '/demo'
+  const homeHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/') : '/site'
   const propertiesHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/biens') : '/biens'
-  const expertiseHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#expertise') : '/demo#expertise'
-  const locationsHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#villes') : '/demo#villes'
-  const contactHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#contact') : '/demo#contact'
+  const expertiseHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#expertise') : '/site#expertise'
+  const locationsHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#villes') : '/site#villes'
+  const contactHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#contact') : '/site#contact'
+  const filters = immoBuiltBrand ? MOROCCO_FILTERS : ALGERIA_FILTERS
+  const currency = immoBuiltBrand ? 'MAD' : 'DZD'
+  const country = immoBuiltBrand ? 'Maroc' : 'Algérie'
 
   const filtered =
     activeFilter === 'Tous'
@@ -257,7 +269,7 @@ export default function BiensClient({
             >
               {city
                 ? `Villas et appartements sélectionnés à ${city} pour leur emplacement, leur architecture et leur potentiel.`
-                : 'Villas, appartements de standing, penthouses et riads sélectionnés à Casablanca, Marrakech, Rabat et Tanger pour leur emplacement, leur architecture et leur potentiel.'}
+                : 'Villas, appartements de standing, penthouses et demeures sélectionnés à Alger, Oran, Constantine et Annaba pour leur emplacement, leur architecture et leur potentiel.'}
             </motion.p>
           </div>
         </div>
@@ -270,7 +282,7 @@ export default function BiensClient({
             <SlidersHorizontal className="h-3.5 w-3.5" /> Filtrer
           </span>
 
-          {FILTERS.map((filter) => {
+          {filters.map((filter) => {
             const count =
               filter.value === 'Tous'
                 ? properties.length
@@ -309,7 +321,7 @@ export default function BiensClient({
                 Sélection actuelle
               </p>
               <h2 className="text-3xl font-medium tracking-[-0.04em] text-[#17221f] sm:text-[40px]">
-                {activeFilter === 'Tous' ? 'Tous nos biens' : FILTERS.find((filter) => filter.value === activeFilter)?.label}
+                {activeFilter === 'Tous' ? 'Tous nos biens' : filters.find((filter) => filter.value === activeFilter)?.label}
               </h2>
             </div>
           </Reveal>
@@ -331,6 +343,7 @@ export default function BiensClient({
                   ? getBrandHref(immoBuiltBrand, `/biens/${property.id}`)
                   : `/biens/${property.id}`}
                 directToDetails={directToDetails}
+                currency={currency}
                 onOpen={() => setSelectedProperty(property)}
               />
             ))}
@@ -401,7 +414,7 @@ export default function BiensClient({
             <div>
               <AgencyLogo light />
               <p className="mt-5 max-w-sm text-sm leading-6 text-white/45">
-                Conseil et transaction immobilière {city ? `à ${city}` : 'à Casablanca, Marrakech, Rabat et Tanger'}.
+                Conseil et transaction immobilière {city ? `à ${city}` : 'à Alger, Oran, Constantine et Annaba'}.
               </p>
             </div>
 
@@ -418,15 +431,15 @@ export default function BiensClient({
               <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75">Contact</p>
               <div className="space-y-3 text-sm">
                 <a href={phoneHref} className="block transition-colors hover:text-white">{displayPhone}</a>
-                {!immoBuiltBrand && <a href="mailto:contact@maisonatlas.ma" className="block transition-colors hover:text-white">contact@maisonatlas.ma</a>}
-                <p>{city ?? 'Casablanca'}, Maroc</p>
+                {!immoBuiltBrand && <a href="mailto:contact@maisonatlas.dz" className="block transition-colors hover:text-white">contact@maisonatlas.dz</a>}
+                <p>{city ?? 'Alger'}, {country}</p>
               </div>
             </div>
           </div>
 
           <div className="flex flex-col gap-3 pt-7 text-[10px] tracking-wide text-white/28 sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 {agencyName}. Tous droits réservés.</p>
-            <p>Immobilier résidentiel · Maroc</p>
+            <p>Immobilier résidentiel · {country}</p>
           </div>
         </div>
       </footer>
@@ -436,6 +449,7 @@ export default function BiensClient({
         {selectedProperty && (
           <PropertyModal
             property={selectedProperty}
+            currency={currency}
             detailHref={immoBuiltBrand
               ? getBrandHref(immoBuiltBrand, `/biens/${selectedProperty.id}`)
               : `/biens/${selectedProperty.id}`}
@@ -457,12 +471,14 @@ function PropertyCard({
   index,
   detailHref,
   directToDetails,
+  currency,
   onOpen,
 }: {
   property: Property
   index: number
   detailHref: string
   directToDetails: boolean
+  currency: string
   onOpen: () => void
 }) {
   return (
@@ -528,7 +544,7 @@ function PropertyCard({
           </div>
           <p className="shrink-0 text-right text-[15px] font-semibold text-[#17221f]">
             {p.price}
-            <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.15em] text-[#989084]">MAD</span>
+            <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.15em] text-[#989084]">{currency}</span>
           </p>
         </div>
 
@@ -567,11 +583,13 @@ function PropertyCard({
 
 function PropertyModal({
   property: p,
+  currency,
   detailHref,
   onClose,
   onContact,
 }: {
   property: Property
+  currency: string
   detailHref: string
   onClose: () => void
   onContact: () => void
@@ -633,7 +651,7 @@ function PropertyModal({
             <div className="lg:min-w-[185px] lg:text-right">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9b7949]">Prix</p>
               <p className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-[#17221f]">{p.price}</p>
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#989084]">MAD</p>
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#989084]">{currency}</p>
             </div>
           </div>
 

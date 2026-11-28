@@ -126,7 +126,7 @@ export default function AgencyHome() {
             <button onClick={() => scrollTo('services')} className="transition-colors hover:text-[#a9852f]">Services</button>
             <button onClick={() => scrollTo('work')} className="transition-colors hover:text-[#a9852f]">Réalisations</button>
               <button onClick={() => scrollTo('process')} className="transition-colors hover:text-[#a9852f]">Méthode</button>
-              <Link href="/demo" className="transition-colors hover:text-[#a9852f]">Démo</Link>
+              <Link href="/site" className="transition-colors hover:text-[#a9852f]">Démo</Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -150,7 +150,7 @@ export default function AgencyHome() {
               <button onClick={() => scrollTo('services')} className="rounded-xl px-3 py-3 text-left text-sm font-semibold hover:bg-white">Services</button>
               <button onClick={() => scrollTo('work')} className="rounded-xl px-3 py-3 text-left text-sm font-semibold hover:bg-white">Réalisations</button>
               <button onClick={() => scrollTo('process')} className="rounded-xl px-3 py-3 text-left text-sm font-semibold hover:bg-white">Méthode</button>
-              <Link href="/demo" className="rounded-xl px-3 py-3 text-sm font-semibold hover:bg-white">Voir la démo</Link>
+              <Link href="/site" className="rounded-xl px-3 py-3 text-sm font-semibold hover:bg-white">Voir la démo</Link>
               <a href={contactUrl} target="_blank" rel="noreferrer" className="brand-secondary-bg mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#111a2f] px-4 py-3 text-sm font-bold text-white">Écrire sur WhatsApp <MessageCircle className="brand-primary-text h-4 w-4 text-[#d4af50]" /></a>
             </div>
           </motion.div>
@@ -203,7 +203,7 @@ export default function AgencyHome() {
               <a href={contactUrl} target="_blank" rel="noreferrer" className="brand-primary-bg brand-secondary-text inline-flex items-center justify-center gap-2 rounded-full bg-[#d4af50] px-6 py-4 text-[12px] font-extrabold text-[#111a2f] transition-all hover:-translate-y-0.5 hover:bg-[#e4c471]">
                 Parlons sur WhatsApp <MessageCircle className="h-4 w-4" />
               </a>
-              <Link href="/demo" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-4 text-[12px] font-bold text-white transition-colors hover:bg-white/10">
+              <Link href="/site" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-4 text-[12px] font-bold text-white transition-colors hover:bg-white/10">
                 Voir la démo <ArrowUpRight className="h-4 w-4 text-[#d4af50]" />
               </Link>
             </motion.div>
@@ -286,13 +286,13 @@ export default function AgencyHome() {
           <Reveal>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <SectionTitle eyebrow="Réalisations sélectionnées" title="Du beau, mais surtout du juste." copy="Chaque projet traduit une marque, une offre et un objectif différent. La cohérence vient avant les effets." />
-              <Link href="/demo" className="inline-flex w-fit items-center gap-2 text-[12px] font-extrabold text-[#a9852f] transition-colors hover:text-[#111a2f]">Explorer la démo complète <ArrowUpRight className="h-4 w-4" /></Link>
+              <Link href="/site" className="inline-flex w-fit items-center gap-2 text-[12px] font-extrabold text-[#a9852f] transition-colors hover:text-[#111a2f]">Explorer la démo complète <ArrowUpRight className="h-4 w-4" /></Link>
             </div>
           </Reveal>
 
           <div className="mt-14 grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
             <Reveal>
-              <Link href="/demo" className="group block overflow-hidden rounded-[28px] bg-[#111a2f] text-white">
+              <Link href="/site" className="group block overflow-hidden rounded-[28px] bg-[#111a2f] text-white">
                 <div className="relative h-[430px] overflow-hidden sm:h-[560px]">
                   <Image src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400&q=85" alt="Projet Maison Atlas Immobilier" fill className="object-cover transition-transform duration-700 group-hover:scale-[1.035]" sizes="(max-width: 1024px) 100vw, 65vw" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#111a2f] via-[#111a2f]/8 to-transparent" />

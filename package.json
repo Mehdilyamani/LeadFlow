@@ -7,7 +7,7 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "lint:demo": "eslint app/demoBrands.ts app/requestDemoBrand.ts app/demoBranding.tsx app/page.tsx app/demo/page.tsx app/biens/page.tsx app/biens/[id]/page.tsx app/demo-preview app/goodKech app/immoBuilt scripts",
+    "lint:demo": "eslint app/demoBrands.ts app/requestDemoBrand.ts app/demoBranding.tsx app/page.tsx app/site/page.tsx app/biens/page.tsx app/biens/[id]/page.tsx app/demo-preview app/goodKech app/immoBuilt scripts",
     "typecheck": "tsc --noEmit --incremental false",
     "demo:validate": "node scripts/validate-demo-config.mjs",
     "audit:assets": "node scripts/audit-assets.mjs",
