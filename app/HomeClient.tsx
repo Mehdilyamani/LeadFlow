@@ -37,51 +37,50 @@ export type DemoLocationCard = {
 
 const CITIES: DemoLocationCard[] = [
   {
-    name: 'Alger',
-    subtitle: 'Hydra · El Biar · Ben Aknoun',
-    image: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bay%20of%20Algiers%20by%20night.jpg?width=1400',
+    name: 'Casablanca',
+    subtitle: 'Anfa · Aïn Diab · CFC',
+    image: 'https://images.unsplash.com/photo-1577147443647-81856d5151af?w=1200&q=85',
   },
   {
-    name: 'Oran',
-    subtitle: 'Canastel · Akid Lotfi · Gambetta',
-    image: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/ORAN%20City%20%26%20Coast.jpg?width=1400',
+    name: 'Marrakech',
+    subtitle: 'Médina · Palmeraie · Hivernage',
+    image: 'https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=1200&q=85',
   },
   {
-    name: 'Constantine',
-    subtitle: 'Zouaghi · Nouvelle Ville · El Khroub',
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Pont%20de%20Sidi%20M%27Cid%2004.jpg?width=1400",
+    name: 'Rabat',
+    subtitle: 'Souissi · Hay Riad · Agdal',
+    image: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1200&q=85',
   },
   {
-    name: 'Annaba',
-    subtitle: 'Seraïdi · Chapuis · Corniche',
-    image: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Ras%20el%20hamra%2C%20annaba%20Beach.jpg?width=1400',
+    name: 'Tanger',
+    subtitle: 'Malabata · Iberia · Centre',
+    image: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Tangier%20-%2044699733295.jpg?width=1400',
   },
 ]
 
-function getServices(isMoroccoBrand: boolean) {
-  return [
-    {
-      icon: KeyRound,
-      eyebrow: 'Acquisition',
-      title: 'Trouver le bon bien',
-      description:
-        'Une sélection ciblée selon votre style de vie, votre budget et vos priorités, avec un accompagnement jusqu’à la signature.',
-    },
-    {
-      icon: Building2,
-      eyebrow: 'Commercialisation',
-      title: 'Valoriser votre propriété',
-      description: `Positionnement, présentation et diffusion de votre bien auprès d’acquéreurs qualifiés ${isMoroccoBrand ? 'au Maroc' : 'en Algérie'} et à l’international.`,
-    },
-    {
-      icon: TrendingUp,
-      eyebrow: 'Investissement',
-      title: 'Décider avec clarté',
-      description:
-        'Lecture du marché, potentiel de valorisation et sélection d’opportunités cohérentes avec vos objectifs patrimoniaux.',
-    },
-  ]
-}
+const SERVICES = [
+  {
+    icon: KeyRound,
+    eyebrow: 'Acquisition',
+    title: 'Trouver le bon bien',
+    description:
+      'Une sélection ciblée selon votre style de vie, votre budget et vos priorités, avec un accompagnement jusqu’à la signature.',
+  },
+  {
+    icon: Building2,
+    eyebrow: 'Commercialisation',
+    title: 'Valoriser votre propriété',
+    description:
+      'Positionnement, présentation et diffusion de votre bien auprès d’acquéreurs qualifiés au Maroc et à l’international.',
+  },
+  {
+    icon: TrendingUp,
+    eyebrow: 'Investissement',
+    title: 'Décider avec clarté',
+    description:
+      'Lecture du marché, potentiel de valorisation et sélection d’opportunités cohérentes avec vos objectifs patrimoniaux.',
+  },
+]
 
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -349,17 +348,12 @@ export default function HomeClient({
   const agencyName = demoBrand?.agencyName ?? 'Maison Atlas Immobilier'
   const shortAgencyName = demoBrand?.agencyName ?? 'Maison Atlas'
   const city = immoBuiltBrand?.city
-  const displayPhone = immoBuiltBrand?.displayPhone ?? '+213 550 12 34 56'
-  const phoneNumber = immoBuiltBrand?.whatsappNumber ?? '213550123456'
+  const displayPhone = immoBuiltBrand?.displayPhone ?? '+212 723-037305'
+  const phoneNumber = immoBuiltBrand?.whatsappNumber ?? '212723037305'
   const phoneHref = `tel:+${phoneNumber}`
-  const whatsappUrl = immoBuiltBrand
-    ? getWhatsAppUrl(immoBuiltBrand)
-    : 'https://wa.me/213550123456?text=Bonjour%2C%20je%20souhaite%20des%20informations%20aupr%C3%A8s%20de%20Maison%20Atlas%20Immobilier.'
-  const homeHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/') : '/site'
+  const whatsappUrl = immoBuiltBrand ? getWhatsAppUrl(immoBuiltBrand) : 'https://wa.me/212723037305'
+  const homeHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/') : '/demo'
   const propertiesHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/biens') : '/biens'
-  const currency = immoBuiltBrand ? 'MAD' : 'DZD'
-  const country = immoBuiltBrand ? 'Maroc' : 'Algérie'
-  const services = getServices(Boolean(immoBuiltBrand))
   const propertiesCarousel = useMobileAutoCarousel(
     properties.length,
     autoSlideIntervalMs,
@@ -451,7 +445,7 @@ export default function HomeClient({
         >
           <Image
             src={heroImage}
-            alt={city ? `Bien immobilier à ${city}` : 'Villa contemporaine en Algérie'}
+            alt={city ? `Bien immobilier à ${city}` : 'Villa contemporaine au Maroc'}
             fill
             priority
             className={`object-cover ${compactMobileHero ? 'scale-[1.14] object-[56%_center] sm:scale-100 sm:object-center' : ''}`}
@@ -470,7 +464,7 @@ export default function HomeClient({
                 transition={{ duration: 0.6, delay: 0.12 }}
                 className="mb-4 flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#d7b57c] sm:mb-6 sm:text-[10px] sm:tracking-[0.28em]"
               >
-                <span className="h-px w-9 bg-[#d7b57c]/70" /> {heroEyebrow ?? `Immobilier résidentiel ${city ? `à ${city}` : 'en Algérie'}`}
+                <span className="h-px w-9 bg-[#d7b57c]/70" /> {heroEyebrow ?? `Immobilier résidentiel ${city ? `à ${city}` : 'au Maroc'}`}
               </motion.div>
 
               <motion.h1
@@ -500,7 +494,7 @@ export default function HomeClient({
               >
                 {heroDescription ?? (city
                   ? `Une sélection de villas, appartements et propriétés à ${city}.`
-                  : 'Villas, appartements de standing, penthouses et demeures sélectionnés à Alger, Oran, Constantine et Annaba.')}
+                  : 'Villas, appartements de standing, penthouses et riads sélectionnés à Casablanca, Marrakech, Rabat et Tanger.')}
               </motion.p>
 
               <motion.div
@@ -540,7 +534,7 @@ export default function HomeClient({
               </div>
               <div className="grid grid-cols-2 gap-3 py-4">
                 {[
-                  ['Ville', city ?? 'Alger'],
+                  ['Ville', city ?? 'Casablanca'],
                   ['Type', 'Villa'],
                   ['Budget', 'Sur mesure'],
                   ['Projet', 'Achat'],
@@ -571,8 +565,8 @@ export default function HomeClient({
             [transactionLabel ?? 'Vente · Location', 'Des biens présentés avec leurs informations essentielles'],
             ['Conseil · Accompagnement', 'Un échange clair du premier contact à la visite'],
           ] : [
-            ['Alger · Oran', 'Une sélection dans les marchés les plus recherchés'],
-            ['Constantine · Annaba', 'Une présence pensée pour vos projets en Algérie'],
+            ['Casablanca · Marrakech', 'Une sélection dans les marchés les plus recherchés'],
+            ['Rabat · Tanger', 'Une présence pensée pour vos projets au Maroc'],
             ['Vente · Location · Conseil', 'Un accompagnement clair du premier échange à la signature'],
           ]).map(([title, text]) => (
             <div key={title} className="px-0 py-6 md:px-7 lg:px-9">
@@ -660,7 +654,7 @@ export default function HomeClient({
                     </div>
                     <p className="whitespace-nowrap text-right text-sm font-bold text-[#17221f]">
                       {property.price}
-                      <span className="mt-0.5 block text-[9px] font-medium tracking-[0.12em] text-[#8b918e]">{currency}</span>
+                      <span className="mt-0.5 block text-[9px] font-medium tracking-[0.12em] text-[#8b918e]">MAD</span>
                     </p>
                   </div>
                   <div className="mt-5 flex items-center gap-5 border-t border-[#17221f]/8 pt-4 text-[11px] text-[#68716d]">
@@ -681,7 +675,7 @@ export default function HomeClient({
             <div className="max-w-2xl">
               <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.25em] text-[#d7b57c]">Nos territoires</p>
               <h2 className="text-3xl font-medium leading-[1.08] tracking-[-0.04em] sm:text-4xl md:text-[52px]">
-                {city ? `Les adresses à découvrir à ${city}.` : 'Quatre villes, quatre façons d’habiter l’Algérie.'}
+                {city ? `Les adresses à découvrir à ${city}.` : 'Quatre villes, quatre façons d’habiter le Maroc.'}
               </h2>
             </div>
           </Reveal>
@@ -765,7 +759,7 @@ export default function HomeClient({
             </Reveal>
 
             <div className="space-y-4">
-              {services.map((service, index) => (
+              {SERVICES.map((service, index) => (
                 <Reveal key={service.title} delay={index * 0.06}>
                   <div className="group grid gap-5 rounded-[22px] border border-[#17221f]/8 bg-[#f7f5f0] p-5 transition-all duration-500 hover:border-[#b9945f]/40 hover:bg-white hover:shadow-[0_22px_60px_rgba(23,34,31,0.07)] sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-6 sm:rounded-[24px] sm:p-8">
                     <span className="grid h-12 w-12 place-items-center rounded-full bg-[#17221f] text-[#e0c28c]">
@@ -878,7 +872,7 @@ export default function HomeClient({
             <div>
               <AgencyLogo light />
               <p className="mt-5 max-w-sm text-[12px] leading-6 text-white/40">
-                Immobilier résidentiel {city ? `à ${city}` : 'en Algérie'}. Sélection de propriétés, conseil et accompagnement personnalisé.
+                Immobilier résidentiel {city ? `à ${city}` : 'au Maroc'}. Sélection de propriétés, conseil et accompagnement personnalisé.
               </p>
             </div>
 
@@ -892,14 +886,14 @@ export default function HomeClient({
             <div className="text-[12px]">
               <p className="mb-4 font-semibold text-white">Contact</p>
               <a href={phoneHref} className="mb-2.5 block transition-colors hover:text-white">{displayPhone}</a>
-              {!immoBuiltBrand && <a href="mailto:contact@maisonatlas.dz" className="mb-2.5 block transition-colors hover:text-white">contact@maisonatlas.dz</a>}
-              <p>{city ?? 'Alger'}, {country}</p>
+              {!immoBuiltBrand && <a href="mailto:contact@maisonatlas.ma" className="mb-2.5 block transition-colors hover:text-white">contact@maisonatlas.ma</a>}
+              <p>{city ?? 'Casablanca'}, Maroc</p>
             </div>
           </div>
 
           <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/8 pt-6 text-[10px] text-white/25 sm:flex-row">
             <p>© 2026 {agencyName}. Tous droits réservés.</p>
-            <p>{city ?? 'Alger · Oran · Constantine · Annaba'}</p>
+            <p>{city ?? 'Casablanca · Marrakech · Rabat · Tanger'}</p>
           </div>
         </div>
       </footer>

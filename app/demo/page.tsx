@@ -6,8 +6,8 @@ import { IMMO_BUILT_AREAS, IMMO_BUILT_PROPERTIES } from '../immoBuilt/data'
 import { getRequestDemoBrand } from '../requestDemoBrand'
 
 const DEFAULT_METADATA: Metadata = {
-  title: 'Maison Atlas Immobilier — Propriétés en Algérie',
-  description: 'Découvrez une sélection de propriétés à Alger, Oran, Constantine et Annaba.',
+  title: 'Maison Atlas Immobilier — Propriétés au Maroc',
+  description: 'Découvrez une sélection de propriétés à Casablanca, Marrakech, Rabat et Tanger.',
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return brand?.metadata ?? DEFAULT_METADATA
 }
 
-export default async function SitePage() {
+export default async function DemoPage() {
   const brand = await getRequestDemoBrand()
 
   if (brand?.experience === 'good-kech-immo') {

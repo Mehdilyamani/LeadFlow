@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
 import {
   createContext,
   useContext,
@@ -66,18 +65,9 @@ export function DemoBrandProvider({
   return <DemoBrandContext.Provider value={brand}>{children}</DemoBrandContext.Provider>
 }
 
-const ALGERIA_WHATSAPP_URL =
-  'https://wa.me/213550123456?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services%20immobiliers%20en%20Alg%C3%A9rie.'
-
 export function DemoWhatsAppButton({ defaultHref }: { defaultHref: string }) {
   const brand = useDemoBrand()
-  const pathname = usePathname()
-  const isAlgeriaSite = !brand && (pathname?.startsWith('/site') || pathname?.startsWith('/biens'))
-  const href = brand?.whatsappNumber
-    ? getWhatsAppUrl(brand)
-    : isAlgeriaSite
-      ? ALGERIA_WHATSAPP_URL
-      : defaultHref
+  const href = brand?.whatsappNumber ? getWhatsAppUrl(brand) : defaultHref
 
   return (
     <a

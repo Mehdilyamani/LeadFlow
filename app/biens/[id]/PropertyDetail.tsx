@@ -28,8 +28,7 @@ import { DemoBrandMark, useDemoBrand } from '../../demoBranding'
 import { getBrandHref, getWhatsAppUrl, isModernDemoBrand } from '../../demoBrands'
 import type { Property } from '../../lib/properties'
 
-const DEFAULT_WHATSAPP_URL =
-  'https://wa.me/213550123456?text=Bonjour%2C%20je%20souhaite%20des%20informations%20aupr%C3%A8s%20de%20Maison%20Atlas%20Immobilier.'
+const DEFAULT_WHATSAPP_URL = 'https://wa.me/212723037305'
 
 function AgencyLogo({ light = false }: { light?: boolean }) {
   const demoBrand = useDemoBrand()
@@ -111,19 +110,15 @@ export default function PropertyDetail({
   const agencyName = demoBrand?.agencyName ?? 'Maison Atlas Immobilier'
   const shortAgencyName = demoBrand?.agencyName ?? 'Maison Atlas'
   const city = immoBuiltBrand?.city
-  const displayPhone = immoBuiltBrand?.displayPhone ?? '+213 550 12 34 56'
-  const phoneNumber = immoBuiltBrand?.whatsappNumber ?? '213550123456'
+  const displayPhone = immoBuiltBrand?.displayPhone ?? '+212 723-037305'
+  const phoneNumber = immoBuiltBrand?.whatsappNumber ?? '212723037305'
   const phoneHref = `tel:+${phoneNumber}`
   const whatsappUrl = immoBuiltBrand ? getWhatsAppUrl(immoBuiltBrand) : DEFAULT_WHATSAPP_URL
-  const homeHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/') : '/site'
+  const homeHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/') : '/demo'
   const propertiesHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/biens') : '/biens'
-  const expertiseHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#expertise') : '/site#expertise'
-  const locationsHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#villes') : '/site#villes'
-  const contactHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#contact') : '/site#contact'
-  const currency = immoBuiltBrand ? 'MAD' : 'DZD'
-  const country = immoBuiltBrand ? 'Maroc' : 'Algérie'
-  const defaultCities = ['Alger', 'Oran', 'Constantine', 'Annaba']
-  const defaultCitiesLabel = 'Alger · Oran · Constantine · Annaba'
+  const expertiseHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#expertise') : '/demo#expertise'
+  const locationsHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#villes') : '/demo#villes'
+  const contactHref = immoBuiltBrand ? getBrandHref(immoBuiltBrand, '/#contact') : '/demo#contact'
 
   const openWhatsApp = () => {
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
@@ -274,7 +269,7 @@ export default function PropertyDetail({
               <p className="mt-2 text-3xl font-medium tracking-[-0.035em] text-[#e0c08b] sm:text-4xl">
                 {property.price}
               </p>
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/38">{currency}</p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/38">MAD</p>
             </motion.div>
           </div>
         </div>
@@ -447,7 +442,7 @@ export default function PropertyDetail({
                   </span>
                   <p className="mt-7 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#d7b57c]">Localisation</p>
                   <h3 className="mt-2 text-2xl font-medium tracking-[-0.03em]">{property.location}</h3>
-                  <p className="mt-2 text-sm text-white/45">{property.city}, {country}</p>
+                  <p className="mt-2 text-sm text-white/45">{property.city}, Maroc</p>
                   <p className="mt-6 max-w-sm text-sm leading-6 text-white/55">
                     L&apos;adresse exacte et les informations d&apos;accès sont communiquées lors de l&apos;organisation d&apos;une visite.
                   </p>
@@ -478,7 +473,7 @@ export default function PropertyDetail({
                   <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#9b9387]">Prix de vente</p>
                   <div className="mt-2 flex items-end gap-2">
                     <p className="text-3xl font-medium tracking-[-0.035em] text-[#17221f]">{property.price}</p>
-                    <span className="pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a59276]">{currency}</span>
+                    <span className="pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a59276]">MAD</span>
                   </div>
                 </div>
 
@@ -531,7 +526,7 @@ export default function PropertyDetail({
                   />
                   <div>
                     <p className="text-sm font-semibold text-[#17221f]">{agencyName}</p>
-                    <p className="mt-0.5 text-[10px] text-[#898276]">{city ?? defaultCitiesLabel}</p>
+                    <p className="mt-0.5 text-[10px] text-[#898276]">{city ?? 'Casablanca · Marrakech · Rabat · Tanger'}</p>
                   </div>
                 </div>
                 <p className="mt-4 text-xs leading-5 text-[#77746c]">
@@ -596,7 +591,7 @@ export default function PropertyDetail({
                         </div>
                         <p className="whitespace-nowrap text-right text-sm font-semibold text-[#17221f]">
                           {item.price}
-                          <span className="block text-[9px] font-medium text-[#999184]">{currency}</span>
+                          <span className="block text-[9px] font-medium text-[#999184]">MAD</span>
                         </p>
                       </div>
                       <div className="mt-5 flex items-center gap-4 border-t border-[#17221f]/8 pt-4 text-[11px] text-[#777f78]">
@@ -650,7 +645,7 @@ export default function PropertyDetail({
             <div>
               <AgencyLogo light />
               <p className="mt-5 max-w-sm text-xs leading-6 text-white/38">
-                Immobilier résidentiel et de prestige {immoBuiltBrand ? 'au Maroc' : 'en Algérie'}. Sélection, conseil et accompagnement confidentiel.
+                Immobilier résidentiel et de prestige au Maroc. Sélection, conseil et accompagnement confidentiel.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-10 text-xs sm:grid-cols-3">
@@ -662,20 +657,20 @@ export default function PropertyDetail({
               </div>
               <div>
                 <p className="mb-4 font-semibold text-white">Villes</p>
-                {(city ? [city] : defaultCities).map((location) => (
+                {(city ? [city] : ['Casablanca', 'Marrakech', 'Rabat', 'Tanger']).map((location) => (
                   <p key={location} className="mb-2.5">{location}</p>
                 ))}
               </div>
               <div>
                 <p className="mb-4 font-semibold text-white">Contact</p>
                 <a href={phoneHref} className="mb-2.5 block transition-colors hover:text-[#d7b57c]">{displayPhone}</a>
-                <p>{country}</p>
+                <p>Maroc</p>
               </div>
             </div>
           </div>
           <div className="flex flex-col justify-between gap-3 pt-6 text-[10px] text-white/25 sm:flex-row">
             <p>© 2026 {agencyName}.</p>
-            <p>{city ?? defaultCitiesLabel}</p>
+            <p>{city ?? 'Casablanca · Marrakech · Rabat · Tanger'}</p>
           </div>
         </div>
       </footer>
